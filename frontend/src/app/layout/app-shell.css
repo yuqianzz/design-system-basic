@@ -1,0 +1,40 @@
+.app-shell {
+  background: var(--ds-bg-canvas);
+  color: var(--ds-text-primary);
+  min-height: 100vh;
+}
+
+.app-shell__sidenav {
+  bottom: 0;
+  height: 100vh;
+  left: 0;
+  position: fixed;
+  top: 0;
+  z-index: 10;
+}
+
+.app-shell__main {
+  display: flex;
+  flex-direction: column;
+  margin-left: 200px;
+  min-height: 100vh;
+  min-width: 0;
+  transition: margin-left 300ms ease;
+}
+
+.app-shell--collapsed .app-shell__main {
+  margin-left: 72px;
+}
+
+.app-shell__content {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell__main {
+    transition: none;
+  }
+}

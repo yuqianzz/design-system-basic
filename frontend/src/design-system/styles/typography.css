@@ -1,0 +1,63 @@
+.ds-typography-heading-1 {
+  font-family: var(--ds-font-family-primary);
+  font-size: var(--ds-font-size-xl);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-line-height-sm);
+  letter-spacing: var(--ds-letter-spacing-default);
+}
+
+.ds-typography-heading-2 {
+  font-family: var(--ds-font-family-primary);
+  font-size: var(--ds-font-size-lg);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-line-height-md);
+  letter-spacing: var(--ds-letter-spacing-default);
+}
+
+.ds-typography-heading-3 {
+  font-family: var(--ds-font-family-primary);
+  font-size: var(--ds-font-size-base);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-line-height-xl);
+  letter-spacing: var(--ds-letter-spacing-default);
+}
+
+.ds-typography-heading-4 {
+  font-family: var(--ds-font-family-primary);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-line-height-lg);
+  letter-spacing: var(--ds-letter-spacing-default);
+}
+
+.ds-typography-body {
+  font-family: var(--ds-font-family-primary);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-lg);
+  letter-spacing: var(--ds-letter-spacing-default);
+}
+
+.ds-typography-label {
+  font-family: var(--ds-font-family-primary);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-xs);
+  letter-spacing: var(--ds-letter-spacing-default);
+}
+
+.ds-typography-label-sm {
+  font-family: var(--ds-font-family-primary);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-xs);
+  letter-spacing: var(--ds-letter-spacing-default);
+}
+
+.ds-typography-digit {
+  font-family: var(--ds-font-family-primary);
+  font-size: var(--ds-font-size-6xl);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-line-height-xs);
+  letter-spacing: var(--ds-letter-spacing-default);
+}

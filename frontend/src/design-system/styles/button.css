@@ -1,0 +1,108 @@
+.ds-button {
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  gap: var(--ds-space-1);
+  justify-content: center;
+  letter-spacing: var(--ds-letter-spacing-default);
+  line-height: var(--ds-line-height-lg);
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+  white-space: nowrap;
+
+  font-family: var(--ds-font-family-primary);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.ds-button:focus-visible {
+  outline: 2px solid var(--ds-border-focus);
+  outline-offset: 2px;
+}
+
+.ds-button:disabled {
+  cursor: not-allowed;
+}
+
+.ds-button__label {
+  align-items: center;
+  display: inline-flex;
+  line-height: var(--ds-line-height-xs);
+}
+
+.ds-button__icon {
+  align-items: center;
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 16px;
+  justify-content: center;
+  width: 16px;
+}
+
+.ds-button__icon > svg {
+  display: block;
+  height: 16px;
+  stroke: currentColor;
+  width: 16px;
+}
+
+.ds-button--primary {
+  background: var(--ds-bg-dark);
+  color: var(--ds-text-white);
+}
+
+.ds-button--primary:not(:disabled):hover {
+  background: var(--ds-bg-dark-hover);
+}
+
+.ds-button--secondary {
+  background: var(--ds-bg-surface);
+  border-color: var(--ds-border-default);
+  color: var(--ds-text-secondary);
+}
+
+.ds-button--secondary:not(:disabled):hover {
+  background: var(--ds-bg-surface-muted);
+  border-color: var(--ds-border-strong);
+  color: var(--ds-text-primary);
+}
+
+.ds-button--link {
+  color: var(--ds-text-secondary);
+}
+
+.ds-button--link:not(:disabled):hover {
+  color: var(--ds-text-primary);
+  background-color: var(--ds-bg-surface-subtle);
+}
+
+.ds-button--disabled {
+  background: var(--ds-bg-surface);
+  border-color: var(--ds-border-default);
+  color: var(--ds-text-disabled);
+}
+
+.ds-button--regular.ds-button--text-icon {
+  padding: var(--ds-space-2) var(--ds-space-4);
+}
+
+.ds-button--small.ds-button--text-icon {
+  padding: var(--ds-space-1) var(--ds-space-2);
+}
+
+.ds-button--regular.ds-button--icon-only {
+  gap: 0;
+  padding: var(--ds-space-2);
+}
+
+.ds-button--small.ds-button--icon-only {
+  gap: 0;
+  padding: var(--ds-space-1);
+}

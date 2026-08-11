@@ -1,0 +1,155 @@
+.ds-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+  width: 100%;
+}
+
+.ds-table__surface {
+  background: var(--ds-bg-surface);
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--ds-radius-sm);
+  overflow: hidden;
+  width: 100%;
+}
+
+.ds-table__scroll {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.ds-table__table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.ds-table__head-row {
+  background: var(--ds-bg-surface-subtle);
+}
+
+.ds-table__head-cell,
+.ds-table__cell {
+  letter-spacing: var(--ds-letter-spacing-default);
+  overflow: hidden;
+  padding: 12px 24px;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.ds-table__head-cell {
+  color: var(--ds-text-primary);
+  font-family: var(--ds-font-family-primary);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-line-height-lg);
+}
+
+.ds-table__cell {
+  color: var(--ds-text-secondary);
+  font-family: var(--ds-font-family-primary);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-lg);
+}
+
+.ds-table__head-cell--align-left,
+.ds-table__cell--align-left {
+  text-align: left;
+}
+
+.ds-table__head-cell--align-center,
+.ds-table__cell--align-center {
+  text-align: center;
+}
+
+.ds-table__head-cell--align-right,
+.ds-table__cell--align-right {
+  text-align: right;
+}
+
+.ds-table__row {
+  border-top: 1px solid var(--ds-border-default);
+}
+
+.ds-table__row--interactive {
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.ds-table__row--interactive:hover {
+  background: var(--ds-bg-surface-muted);
+}
+
+.ds-table__row--interactive:focus-visible {
+  outline: 2px solid var(--ds-border-focus);
+  outline-offset: -2px;
+}
+
+.ds-table__sort-button.ds-button {
+  border: 0;
+  color: var(--ds-text-primary);
+  font: inherit;
+  min-width: 0;
+  padding: 0;
+}
+
+.ds-table__sort-button .ds-button__label {
+  font: inherit;
+}
+
+.ds-table__sort-button.ds-button:hover {
+  text-decoration: none;
+}
+
+.ds-table__sort-button--active.ds-button {
+  color: var(--ds-text-primary);
+}
+
+.ds-table__sort-indicator {
+  color: var(--ds-text-tertiary);
+  font-size: var(--ds-font-size-xs);
+  line-height: 1;
+}
+
+.ds-table__empty-cell {
+  color: var(--ds-text-secondary);
+  padding-block: var(--ds-space-6);
+  text-align: center;
+}
+
+.ds-table__pagination {
+  align-items: center;
+  display: flex;
+  gap: var(--ds-space-2);
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.ds-table__pagination-pages {
+  display: flex;
+  gap: var(--ds-space-1);
+}
+
+.ds-table__pagination-page-button.ds-button {
+  min-width: 24px;
+}
+
+.ds-table__pagination-ellipsis {
+  align-items: center;
+  color: var(--ds-text-tertiary);
+  display: inline-flex;
+  font-family: var(--ds-font-family-primary);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-regular);
+  justify-content: center;
+  line-height: var(--ds-line-height-lg);
+  min-width: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-table__row--interactive {
+    transition: none;
+  }
+}

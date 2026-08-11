@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+@import './design-system/styles/tokens.css';
+@import './design-system/styles/typography.css';
+@import './design-system/styles/button.css';
+@import './design-system/styles/tag.css';
+@import './design-system/styles/table.css';
+@import './design-system/styles/side-nav.css';
+@import './design-system/styles/top-nav.css';
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--ds-bg-canvas);
+  color: var(--ds-text-primary);
+  font-family: var(--ds-font-family-primary);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+}

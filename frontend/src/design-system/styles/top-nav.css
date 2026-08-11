@@ -1,0 +1,91 @@
+.ds-top-nav {
+  align-items: center;
+  border-bottom: 1px solid var(--ds-border-default);
+  display: flex;
+  gap: var(--ds-space-4);
+  height: 48px;
+  justify-content: space-between;
+  min-width: 320px;
+  padding: var(--ds-space-2) var(--ds-space-6);
+  width: 100%;
+}
+
+.ds-top-nav__left {
+  align-items: center;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ds-top-nav__breadcrumb {
+  align-items: center;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  line-height: calc(var(--ds-line-height-lg) * 1em);
+  min-width: 0;
+  overflow: hidden;
+
+  font-family: var(--ds-font-family-primary);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-regular);
+  letter-spacing: var(--ds-letter-spacing-default);
+}
+
+.ds-top-nav__crumb-group {
+  align-items: center;
+  display: inline-flex;
+  gap: 12px;
+}
+
+.ds-top-nav__crumb {
+  white-space: nowrap;
+}
+
+.ds-top-nav__crumb--past {
+  color: var(--ds-text-secondary);
+}
+
+.ds-top-nav__crumb--current {
+  color: var(--ds-text-primary);
+}
+
+.ds-top-nav__separator {
+  color: var(--ds-text-secondary);
+  user-select: none;
+}
+
+.ds-top-nav__crumb-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ds-top-nav__crumb-button {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.ds-top-nav__crumb-link:hover,
+.ds-top-nav__crumb-button:hover {
+  text-decoration: underline;
+}
+
+.ds-top-nav__crumb-link:focus-visible,
+.ds-top-nav__crumb-button:focus-visible {
+  outline: 2px solid var(--ds-border-focus);
+  outline-offset: 2px;
+}
+
+.ds-top-nav__actions {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--ds-space-2);
+}

@@ -1,0 +1,102 @@
+:root {
+  /* Background */
+  --ds-bg-canvas: #f9fafb;
+  --ds-bg-surface: #ffffff;
+  --ds-bg-surface-muted: #f3f4f6;
+  --ds-bg-surface-subtle: #e5e7eb;
+  --ds-bg-dark: #192130;
+  --ds-bg-dark-hover: #3b3b57;
+  --ds-bg-focus: #e6f4ff;
+
+  /* Border */
+  --ds-border-default: #e5e7eb;
+  --ds-border-strong: #cdd0d6;
+  --ds-border-dark: #757575;
+  --ds-border-focus: #3b82f6;
+
+  /* Text */
+  --ds-text-primary: #111827;
+  --ds-text-secondary: #4b5563;
+  --ds-text-tertiary: #6b7280;
+  --ds-text-disabled: #b3b3b3;
+  --ds-text-white: #ffffff;
+  --ds-text-link: #1d4ed8;
+  --ds-text-error: #c00f0c;
+
+  /* Icon */
+  --ds-icon-primary: #111827;
+  --ds-icon-secondary: #4b5563;
+  --ds-icon-tertiary: #6b7280;
+  --ds-icon-disabled: #b3b3b3;
+
+  /* Status */
+  --ds-status-positive-primary: #14ae5c;
+  --ds-status-positive-background: #ebffee;
+  --ds-status-positive-background-hover: #cff7d3;
+  --ds-status-positive-border: #009951;
+  --ds-status-positive-text: #02542d;
+
+  --ds-status-warning-primary: #e8a531;
+  --ds-status-warning-background: #fffbeb;
+  --ds-status-warning-background-hover: #ffe8a3;
+  --ds-status-warning-border: #bf6a02;
+  --ds-status-warning-text: #522504;
+
+  --ds-status-danger-primary: #ec221f;
+  --ds-status-danger-background: #fff5f4;
+  --ds-status-danger-background-hover: #fee9e7;
+  --ds-status-danger-border: #c00f0c;
+  --ds-status-danger-text: #900b09;
+
+  /* Brand */
+  --ds-brand-primary: #702082;
+  --ds-brand-light: #a05eb5;
+  --ds-brand-lighter: #bd92ca;
+  --ds-brand-dark: #5f2167;
+  --ds-brand-extra-dark: #3c1053;
+  --ds-brand-background: #fdf8ff;
+  --ds-brand-background-dark: #e9e6eb;
+
+  /* Typography */
+  --ds-font-family-primary: 'Roboto', 'Segoe UI', Arial, sans-serif;
+  --ds-font-family-secondary: 'Source Serif 4', Georgia, serif;
+
+  --ds-font-size-xs: 10px;
+  --ds-font-size-sm: 12px;
+  --ds-font-size-md: 14px;
+  --ds-font-size-base: 16px;
+  --ds-font-size-lg: 18px;
+  --ds-font-size-xl: 24px;
+  --ds-font-size-xxl: 32px;
+  --ds-font-size-6xl: 60px;
+
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-semibold: 600;
+  --ds-font-weight-bold: 700;
+
+  --ds-line-height-xs: 1;
+  --ds-line-height-sm: 1.25;
+  --ds-line-height-md: 1.4;
+  --ds-line-height-lg: 1.43;
+  --ds-line-height-xl: 1.5;
+  --ds-letter-spacing-default: 0;
+
+  /* Radius */
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+
+  /* Spacing */
+  --ds-space-1: 0.25rem;
+  --ds-space-2: 0.5rem;
+  --ds-space-3: 0.75rem;
+  --ds-space-4: 1rem;
+  --ds-space-5: 1.25rem;
+  --ds-space-6: 1.5rem;
+  --ds-space-8: 2rem;
+
+  /* Shadow */
+  --ds-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --ds-shadow-md: 0 6px 16px rgb(0 0 0 / 0.1);
+}

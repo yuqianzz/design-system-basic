@@ -1,0 +1,39 @@
+.ds-tag {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-sm);
+  display: inline-flex;
+  justify-content: center;
+  letter-spacing: var(--ds-letter-spacing-default);
+  line-height: var(--ds-line-height-xs);
+  padding: 6px 8px;
+  white-space: nowrap;
+
+  font-family: var(--ds-font-family-primary);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-regular);
+}
+
+.ds-tag--positive {
+  background: var(--ds-status-positive-background);
+  border-color: var(--ds-status-positive-border);
+  color: var(--ds-status-positive-text);
+}
+
+.ds-tag--warning {
+  background: var(--ds-status-warning-background);
+  border-color: var(--ds-status-warning-border);
+  color: var(--ds-status-warning-text);
+}
+
+.ds-tag--danger {
+  background: var(--ds-status-danger-background);
+  border-color: var(--ds-status-danger-border);
+  color: var(--ds-status-danger-text);
+}
+
+.ds-tag--info {
+  background: var(--ds-bg-surface-muted);
+  border-color: var(--ds-border-default);
+  color: var(--ds-text-secondary);
+}

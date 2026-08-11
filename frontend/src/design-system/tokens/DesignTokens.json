@@ -1,0 +1,382 @@
+{
+  "color": {
+    "Background": {
+      "Neutral B": {
+        "bgDefault": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "bgSecondary": {
+          "$type": "color",
+          "$value": "#f3f4f6"
+        },
+        "bgTertiary": {
+          "$type": "color",
+          "$value": "#e5e7eb"
+        },
+        "bgDark": {
+          "$type": "color",
+          "$value": "#192130"
+        },
+        "bgQuaternary": {
+          "$type": "color",
+          "$value": "#f9fafb"
+        }
+      },
+      "Neutral A": {
+        "bgDefault": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "bgSecondary": {
+          "$type": "color",
+          "$value": "#f8f8f8"
+        },
+        "bgTertiary": {
+          "$type": "color",
+          "$value": "#e6e6e6"
+        },
+        "bgQuaternary": {
+          "$type": "color",
+          "$value": "#cdcdcd"
+        },
+        "bgDark": {
+          "$type": "color",
+          "$value": "#1e1e1e"
+        },
+        "bgDisabled": {
+          "$type": "color",
+          "$value": "#d9d9d9"
+        }
+      },
+      "Claude": {
+        "bgDefault": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "bgSecondary": {
+          "$type": "color",
+          "$value": "#faf9f5"
+        },
+        "bgTertiary": {
+          "$type": "color",
+          "$value": "#f0eee6"
+        },
+        "bgQuaternary": {
+          "$type": "color",
+          "$value": "#f5f4ed"
+        },
+        "bgFifth": {
+          "$type": "color",
+          "$value": "#ede9db"
+        }
+      }
+    },
+    "Text": {
+      "Neutral B": {
+        "textDefault": {
+          "$type": "color",
+          "$value": "#111827"
+        },
+        "textSecondary": {
+          "$type": "color",
+          "$value": "#4b5563"
+        },
+        "textTertiary": {
+          "$type": "color",
+          "$value": "#6b7280"
+        },
+        "textDisabled": {
+          "$type": "color",
+          "$value": "#b3b3b3"
+        },
+        "textWhite": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "textError": {
+          "$type": "color",
+          "$value": "#c00f0c"
+        },
+        "textLink": {
+          "$type": "color",
+          "$value": "#1d4ed8"
+        }
+      },
+      "Neutral A": {
+        "textDefault": {
+          "$type": "color",
+          "$value": "#141413"
+        },
+        "textSecondary": {
+          "$type": "color",
+          "$value": "#73726c"
+        },
+        "textTertiary": {
+          "$type": "color",
+          "$value": "#3d3d3a"
+        },
+        "textDisabled": {
+          "$type": "color",
+          "$value": "#b3b3b3"
+        },
+        "textWhite": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "textError": {
+          "$type": "color",
+          "$value": "#c00f0c"
+        }
+      }
+    },
+    "Border": {
+      "Neutral B": {
+        "bdDefault": {
+          "$type": "color",
+          "$value": "#e5e7eb"
+        },
+        "bdSecondary": {
+          "$type": "color",
+          "$value": "#cdd0d6"
+        },
+        "bdFocus": {
+          "$type": "color",
+          "$value": "#3b82f6"
+        }
+      },
+      "Neutral A": {
+        "bdDefault": {
+          "$type": "color",
+          "$value": "#d9d9d9"
+        },
+        "bdSecondary": {
+          "$type": "color",
+          "$value": "#757575"
+        }
+      }
+    },
+    "Icon": {
+      "Neutral B": {
+        "iconDefault": {
+          "$type": "color",
+          "$value": "#111827"
+        },
+        "iconSecondary": {
+          "$type": "color",
+          "$value": "#4b5563"
+        },
+        "iconTertiary": {
+          "$type": "color",
+          "$value": "#6b7280"
+        },
+        "iconDisabled": {
+          "$type": "color",
+          "$value": "#b3b3b3"
+        },
+        "iconWhite": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "iconError": {
+          "$type": "color",
+          "$value": "#c00f0c"
+        },
+        "iconLink": {
+          "$type": "color",
+          "$value": "#1d4ed8"
+        }
+      },
+      "Neutral A": {
+        "iconDefault": {
+          "$type": "color",
+          "$value": "#141413"
+        },
+        "iconSecondary": {
+          "$type": "color",
+          "$value": "#73726c"
+        },
+        "iconDisabled": {
+          "$type": "color",
+          "$value": "#b3b3b3"
+        },
+        "iconWhite": {
+          "$type": "color",
+          "$value": "#ffffff"
+        }
+      }
+    },
+    "Positive": {
+      "positivePrimary": {
+        "$type": "color",
+        "$value": "#14ae5c"
+      },
+      "positiveBackground": {
+        "$type": "color",
+        "$value": "#ebffee"
+      },
+      "positiveBackgroundHover": {
+        "$type": "color",
+        "$value": "#cff7d3"
+      },
+      "positiveBorder": {
+        "$type": "color",
+        "$value": "#009951"
+      },
+      "positiveDark": {
+        "$type": "color",
+        "$value": "#02542d"
+      }
+    },
+    "Warning": {
+      "warningPrimary": {
+        "$type": "color",
+        "$value": "#e8a531"
+      },
+      "warningBackground": {
+        "$type": "color",
+        "$value": "#fffbeb"
+      },
+      "warningBackgroundHover": {
+        "$type": "color",
+        "$value": "#ffe8a3"
+      },
+      "warningBorder": {
+        "$type": "color",
+        "$value": "#bf6a02"
+      },
+      "warningDark": {
+        "$type": "color",
+        "$value": "#522504"
+      }
+    },
+    "Danger": {
+      "dangerPrimary": {
+        "$type": "color",
+        "$value": "#ec221f"
+      },
+      "dangerBackground": {
+        "$type": "color",
+        "$value": "#fff5f4"
+      },
+      "dangerBackgroundHover": {
+        "$type": "color",
+        "$value": "#fee9e7"
+      },
+      "dangerBorder": {
+        "$type": "color",
+        "$value": "#c00f0c"
+      },
+      "dangerDark": {
+        "$type": "color",
+        "$value": "#900b09"
+      }
+    },
+    "Brand": {
+      "brandPrimary": {
+        "$type": "color",
+        "$value": "#702082"
+      },
+      "brandLight": {
+        "$type": "color",
+        "$value": "#a05eb5"
+      },
+      "brandLighter": {
+        "$type": "color",
+        "$value": "#bd92ca"
+      },
+      "brandDark": {
+        "$type": "color",
+        "$value": "#5f2167"
+      },
+      "brandExtraDark": {
+        "$type": "color",
+        "$value": "#3c1053"
+      },
+      "brandBackground": {
+        "$type": "color",
+        "$value": "#fdf8ff"
+      },
+      "brandBackgroundDark": {
+        "$type": "color",
+        "$value": "#e9e6eb"
+      }
+    }
+  },
+  "typography": {
+    "Font Size": {
+      "xs": {
+        "$type": "number",
+        "$value": 10
+      },
+      "sm": {
+        "$type": "number",
+        "$value": 12
+      },
+      "md": {
+        "$type": "number",
+        "$value": 14
+      },
+      "Base": {
+        "$type": "number",
+        "$value": 16
+      },
+      "lg": {
+        "$type": "number",
+        "$value": 18
+      },
+      "xl": {
+        "$type": "number",
+        "$value": 24
+      },
+      "xxl": {
+        "$type": "number",
+        "$value": 32
+      },
+      "6xl": {
+        "$type": "number",
+        "$value": 60
+      }
+    },
+    "Font Weight": {
+      "regular": {
+        "$type": "number",
+        "$value": 400
+      },
+      "medium": {
+        "$type": "number",
+        "$value": 500
+      },
+      "semiBold": {
+        "$type": "number",
+        "$value": 600
+      },
+      "bold": {
+        "$type": "number",
+        "$value": 700
+      }
+    },
+    "Line Height": {
+      "xs": {
+        "$type": "number",
+        "$value": 1
+      },
+      "sm": {
+        "$type": "number",
+        "$value": 1.25
+      },
+      "md": {
+        "$type": "number",
+        "$value": 1.4
+      },
+      "lg": {
+        "$type": "number",
+        "$value": 1.43
+      },
+      "xl": {
+        "$type": "number",
+        "$value": 1.5
+      }
+    }
+  }
+}
