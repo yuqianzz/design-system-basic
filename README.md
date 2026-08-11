@@ -1,8 +1,6 @@
-# Design System Basic
+# Basic Design System
 
-Design System Basic is a frontend foundation for building consistent, accessible, and user-friendly digital products.
-
-It brings together reusable components, design tokens, typography, colour guidance, and implementation patterns for clear, reliable interfaces.
+Basic Design System is a foundational design system providing the core components, design tokens, typography, colours, and layout guidance teams need to start building consistent digital products.
 
 ## What's Included
 
