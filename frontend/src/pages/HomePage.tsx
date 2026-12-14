@@ -1,8 +1,9 @@
-import { ArrowRight, Github } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import { PageScaffold } from '../app/layout/PageScaffold'
 import { navPaths } from '../app/paths'
+import githubInvertocat from '../assets/github-invertocat.svg'
 import { Tag } from '../design-system/components/tag'
 
 const neutralBSwatches = [
@@ -89,17 +90,6 @@ export function HomePage() {
     <PageScaffold
       title="Basic Design System"
       subtitle="A foundational design system providing the core components, design tokens, typography, colours, and layout guidance teams need to start building consistent digital products."
-      headerActions={
-        <a
-          href="https://github.com/yuqianzz/design-system-basic"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ds-button ds-button--secondary ds-button--regular ds-button--text-icon"
-        >
-          <Github size={16} strokeWidth={1.75} aria-hidden="true" />
-          <span className="ds-button__label">GitHub</span>
-        </a>
-      }
     >
       <section className="rounded-[var(--ds-radius-lg)] border border-[var(--ds-border-default)] bg-[var(--ds-bg-surface)] p-3 shadow-[var(--ds-shadow-sm)] sm:p-5">
         <h2 className="ds-typography-heading-3">What's Included</h2>
@@ -132,6 +122,17 @@ export function HomePage() {
           ))}
         </div>
       </section>
+      <footer className="mt-4 flex">
+        <a
+          href="https://github.com/yuqianzz/design-system-basic"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ds-button ds-button--secondary ds-button--regular ds-button--text-icon"
+        >
+          <img src={githubInvertocat} alt="" width={16} height={16} />
+          <span className="ds-button__label">GitHub</span>
+        </a>
+      </footer>
     </PageScaffold>
   )
 }
