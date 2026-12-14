@@ -3,12 +3,13 @@ import type { RouteObject } from 'react-router-dom'
 import { Download } from 'lucide-react'
 
 import AppShell from './App'
-import type { AppLayoutConfig } from './layout/route-layout'
+import { navPaths, type AppLayoutConfig } from './layout/route-layout'
 import type { TopNavAction } from '../design-system/components/top-nav'
 import { ColoursPage } from '../pages/ColoursPage'
 import { ComponentPage } from '../pages/ComponentPage'
 import { DesignSystemButtonsPage } from '../pages/DesignSystemButtonsPage'
 import { DesignSystemTablePage } from '../pages/DesignSystemTablePage'
+import { HomePage } from '../pages/HomePage'
 import { LayoutPage } from '../pages/LayoutPage'
 import { TablePage } from '../pages/TablePage'
 import { TypographyPage } from '../pages/TypographyPage'
@@ -20,6 +21,13 @@ const downloadTopNavAction: TopNavAction[] = [
     ariaLabel: 'Download examples',
   },
 ]
+
+const homeLayout: AppLayoutConfig = {
+  navItemId: 'home',
+  topNavBreadcrumbItems: [],
+  topNavCurrentBreadcrumb: 'Home',
+  topNavActions: [],
+}
 
 const trackerLayout: AppLayoutConfig = {
   navItemId: 'tracker',
@@ -58,46 +66,46 @@ const typographyLayout: AppLayoutConfig = {
 
 export const appRoutes: RouteObject[] = [
   {
-    path: '/',
+    path: navPaths.home,
     element: <AppShell />,
     children: [
       {
         index: true,
-        element: <TypographyPage />,
+        element: <HomePage />,
         handle: {
-          layout: typographyLayout,
+          layout: homeLayout,
         },
       },
       {
-        path: 'table',
+        path: navPaths.tracker,
         element: <TablePage />,
         handle: {
           layout: trackerLayout,
         },
       },
       {
-        path: 'layout',
+        path: navPaths.dashboard,
         element: <LayoutPage />,
         handle: {
           layout: dashboardLayout,
         },
       },
       {
-        path: 'components',
+        path: navPaths.components,
         element: <ComponentPage />,
         handle: {
           layout: componentsLayout,
         },
       },
       {
-        path: 'colours',
+        path: navPaths.colours,
         element: <ColoursPage />,
         handle: {
           layout: coloursLayout,
         },
       },
       {
-        path: 'typography',
+        path: navPaths.typography,
         element: <TypographyPage />,
         handle: {
           layout: typographyLayout,

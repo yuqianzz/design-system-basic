@@ -20,11 +20,12 @@ describe('SideNav', () => {
     const trackerItem = screen.getByRole('button', { name: 'Table' })
     const dashboardItem = screen.getByRole('button', { name: 'Layout' })
 
-    expect(navButtons[0]).toHaveAccessibleName('Typography')
-    expect(navButtons[1]).toHaveAccessibleName('Components')
-    expect(navButtons[2]).toHaveAccessibleName('Colours')
-    expect(navButtons[3]).toHaveAccessibleName('Layout')
-    expect(navButtons[4]).toHaveAccessibleName('Table')
+    expect(navButtons[0]).toHaveAccessibleName('Home')
+    expect(navButtons[1]).toHaveAccessibleName('Typography')
+    expect(navButtons[2]).toHaveAccessibleName('Components')
+    expect(navButtons[3]).toHaveAccessibleName('Colours')
+    expect(navButtons[4]).toHaveAccessibleName('Layout')
+    expect(navButtons[5]).toHaveAccessibleName('Table')
     expect(componentsItem).toHaveClass('ds-sidenav-item--active')
     expect(coloursItem).not.toHaveClass('ds-sidenav-item--active')
     expect(typographyItem).not.toHaveClass('ds-sidenav-item--active')
@@ -35,6 +36,7 @@ describe('SideNav', () => {
   it('uses requested Lucide icon mapping for default items and collapse button', () => {
     render(<SideNav />)
 
+    const homeItem = screen.getByRole('button', { name: 'Home' })
     const trackerItem = screen.getByRole('button', { name: 'Table' })
     const dashboardItem = screen.getByRole('button', { name: 'Layout' })
     const componentsItem = screen.getByRole('button', { name: 'Components' })
@@ -42,6 +44,7 @@ describe('SideNav', () => {
     const typographyItem = screen.getByRole('button', { name: 'Typography' })
     const collapseButton = screen.getByRole('button', { name: 'Collapse side navigation' })
 
+    expect(homeItem.querySelector('svg.lucide-house')).toBeInTheDocument()
     expect(trackerItem.querySelector('svg.lucide-sheet')).toBeInTheDocument()
     expect(dashboardItem.querySelector('svg.lucide-layout-dashboard')).toBeInTheDocument()
     expect(componentsItem.querySelector('svg.lucide-smile')).toBeInTheDocument()

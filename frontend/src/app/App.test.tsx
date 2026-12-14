@@ -1,97 +1,13 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import AppShell from './App'
-import { ColoursPage } from '../pages/ColoursPage'
-import { ComponentPage } from '../pages/ComponentPage'
+import { appRoutes } from './router'
 import { LayoutPage } from '../pages/LayoutPage'
-import { TablePage } from '../pages/TablePage'
-import { TypographyPage } from '../pages/TypographyPage'
 
-const trackerRouteHandle = {
-  layout: {
-    navItemId: 'tracker' as const,
-    topNavBreadcrumbItems: [],
-    topNavCurrentBreadcrumb: 'Table',
-  },
-}
-
-const dashboardRouteHandle = {
-  layout: {
-    navItemId: 'dashboard' as const,
-    topNavBreadcrumbItems: [],
-    topNavCurrentBreadcrumb: 'Layout',
-  },
-}
-
-const componentsRouteHandle = {
-  layout: {
-    navItemId: 'components' as const,
-    topNavBreadcrumbItems: [],
-    topNavCurrentBreadcrumb: 'Components',
-  },
-}
-
-const coloursRouteHandle = {
-  layout: {
-    navItemId: 'colours' as const,
-    topNavBreadcrumbItems: [],
-    topNavCurrentBreadcrumb: 'Colours',
-  },
-}
-
-const typographyRouteHandle = {
-  layout: {
-    navItemId: 'typography' as const,
-    topNavBreadcrumbItems: [],
-    topNavCurrentBreadcrumb: 'Typography',
-  },
-}
-
-const buildRouter = (initialEntries: string[]) =>
-  createMemoryRouter(
-    [
-      {
-        path: '/',
-        element: <AppShell />,
-        children: [
-          {
-            index: true,
-            element: <TypographyPage />,
-            handle: typographyRouteHandle,
-          },
-          {
-            path: 'table',
-            element: <TablePage />,
-            handle: trackerRouteHandle,
-          },
-          {
-            path: 'layout',
-            element: <LayoutPage />,
-            handle: dashboardRouteHandle,
-          },
-          {
-            path: 'components',
-            element: <ComponentPage />,
-            handle: componentsRouteHandle,
-          },
-          {
-            path: 'colours',
-            element: <ColoursPage />,
-            handle: coloursRouteHandle,
-          },
-          {
-            path: 'typography',
-            element: <TypographyPage />,
-            handle: typographyRouteHandle,
-          },
-        ],
-      },
-    ],
-    { initialEntries }
-  )
+const buildRouter = (initialEntries: string[]) => createMemoryRouter(appRoutes, { initialEntries })
 
 const getShellSideNav = () => {
   const sideNav = screen
@@ -107,20 +23,47 @@ const getShellSideNav = () => {
 
 beforeEach(() => {
   window.localStorage.clear()
+  vi.stubGlobal('scrollTo', vi.fn())
+})
+
+afterEach(() => {
+  vi.unstubAllGlobals()
 })
 
 describe('App layout shell', () => {
-  it('renders shell + typography home on /', () => {
+  it('shows the design system overview with Home selected on /', () => {
     const router = buildRouter(['/'])
 
     render(<RouterProvider router={router} />)
 
-    expect(getShellSideNav()).toBeInTheDocument()
-    expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: /design system typography/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Typography' })).toHaveClass(
-      'ds-sidenav-item--active'
-    )
+    const breadcrumb = screen.getByRole('navigation', { name: 'Breadcrumb' })
+    expect(within(breadcrumb).getByText('Home')).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('button', { name: 'Home' })).toHaveClass('ds-sidenav-item--active')
+    expect(screen.getByRole('button', { name: 'Typography' })).not.toHaveAttribute('aria-current')
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Basic Design System' })
+    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: "What's Included" })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Run Locally' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Documentation' })).not.toBeInTheDocument()
+  })
+
+  it('links the home page previews to the five documentation pages', () => {
+    render(<RouterProvider router={buildRouter(['/'])} />)
+
+    expect(screen.getByRole('link', { name: 'Typography' })).toHaveAttribute('href', '/typography')
+    expect(screen.getByRole('link', { name: 'Colours' })).toHaveAttribute('href', '/colours')
+    expect(screen.getByRole('link', { name: 'Components' })).toHaveAttribute('href', '/components')
+    expect(screen.getByRole('link', { name: 'Layouts' })).toHaveAttribute('href', '/layout')
+    expect(screen.getByRole('link', { name: 'Tables' })).toHaveAttribute('href', '/table')
+  })
+
+  it('links to the GitHub repository from the home page', () => {
+    render(<RouterProvider router={buildRouter(['/'])} />)
+
+    const link = screen.getByRole('link', { name: 'GitHub' })
+    expect(link).toHaveAttribute('href', 'https://github.com/yuqianzz/design-system-basic')
+    expect(link).toHaveAttribute('target', '_blank')
   })
 
   it('shows dashboard as active and breadcrumb with current page only on /layout', () => {
@@ -193,14 +136,21 @@ describe('App layout shell', () => {
     expect(within(breadcrumb).getByText('Typography')).toHaveAttribute('aria-current', 'page')
   })
 
-  it('keeps Typography as current crumb text on home (not link)', () => {
+  it('opens Typography from the home page and returns via the Home item', async () => {
+    const user = userEvent.setup()
     const router = buildRouter(['/'])
 
     render(<RouterProvider router={router} />)
+    await user.click(screen.getByRole('link', { name: 'Typography' }))
 
-    const breadcrumb = screen.getByRole('navigation', { name: 'Breadcrumb' })
-    expect(screen.queryByRole('link', { name: 'Typography' })).not.toBeInTheDocument()
-    expect(within(breadcrumb).getByText('Typography')).toHaveAttribute('aria-current', 'page')
+    expect(router.state.location.pathname).toBe('/typography')
+    expect(screen.getByRole('heading', { name: 'Design System Typography' })).toBeInTheDocument()
+    vi.mocked(window.scrollTo).mockClear()
+    await user.click(screen.getByRole('button', { name: 'Home' }))
+
+    expect(router.state.location.pathname).toBe('/')
+    expect(window.scrollTo).toHaveBeenCalledWith(0, 0)
+    expect(screen.getByRole('heading', { name: 'Basic Design System' })).toBeInTheDocument()
   })
 
   it('navigates from tracker to dashboard when clicking side nav', async () => {
@@ -246,6 +196,7 @@ describe('App layout shell', () => {
     render(<RouterProvider router={router} />)
     await user.click(screen.getByRole('button', { name: 'Typography' }))
 
+    expect(router.state.location.pathname).toBe('/typography')
     expect(screen.getByRole('button', { name: 'Typography' })).toHaveClass(
       'ds-sidenav-item--active'
     )
@@ -259,10 +210,9 @@ describe('App layout shell', () => {
     render(<RouterProvider router={router} />)
     await user.click(screen.getByRole('button', { name: 'Go to home page' }))
 
-    expect(screen.getByRole('button', { name: 'Typography' })).toHaveClass(
-      'ds-sidenav-item--active'
-    )
-    expect(screen.getByRole('heading', { name: /design system typography/i })).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/')
+    expect(screen.getByRole('button', { name: 'Home' })).toHaveClass('ds-sidenav-item--active')
+    expect(screen.getByRole('heading', { name: 'Basic Design System' })).toBeInTheDocument()
   })
 
   it('does not show past breadcrumb link on dashboard', () => {
@@ -297,6 +247,17 @@ describe('App layout shell', () => {
     expect(screen.getByRole('navigation', { name: 'Side navigation' })).toHaveClass(
       'ds-sidenav--collapsed'
     )
+  })
+
+  it('respects sidebar preferences on narrow screens', () => {
+    vi.stubGlobal('innerWidth', 390)
+    const view = render(<RouterProvider router={buildRouter(['/'])} />)
+    expect(getShellSideNav()).toHaveClass('ds-sidenav--collapsed')
+
+    view.unmount()
+    window.localStorage.setItem('app-shell:side-nav-collapsed', 'false')
+    render(<RouterProvider router={buildRouter(['/'])} />)
+    expect(getShellSideNav()).not.toHaveClass('ds-sidenav--collapsed')
   })
 
   it('initializes sidenav collapsed state from persisted storage', () => {
@@ -335,7 +296,13 @@ describe('Legacy app shell compatibility', () => {
             {
               index: true,
               element: <LayoutPage />,
-              handle: dashboardRouteHandle,
+              handle: {
+                layout: {
+                  navItemId: 'dashboard',
+                  topNavBreadcrumbItems: [],
+                  topNavCurrentBreadcrumb: 'Layout',
+                },
+              },
             },
           ],
         },

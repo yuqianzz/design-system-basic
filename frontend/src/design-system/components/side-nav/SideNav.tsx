@@ -1,5 +1,13 @@
 import clsx from 'clsx'
-import { LayoutDashboard, Palette, PanelLeft, Sheet, Smile, Type as TypeIcon } from 'lucide-react'
+import {
+  House,
+  LayoutDashboard,
+  Palette,
+  PanelLeft,
+  Sheet,
+  Smile,
+  Type as TypeIcon,
+} from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 
@@ -28,6 +36,7 @@ export interface SideNavProps {
 }
 
 const defaultItems: SideNavConfigItem[] = [
+  { id: 'home', label: 'Home' },
   { id: 'typography', label: 'Typography' },
   { id: 'components', label: 'Components' },
   { id: 'colours', label: 'Colours' },
@@ -38,6 +47,10 @@ const defaultItems: SideNavConfigItem[] = [
 const resolveItemIcon = (item: SideNavConfigItem): ReactNode => {
   if (item.icon) {
     return item.icon
+  }
+
+  if (item.id === 'home') {
+    return <House size={24} strokeWidth={1.75} />
   }
 
   if (item.id === 'dashboard') {

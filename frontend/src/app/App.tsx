@@ -1,20 +1,15 @@
 import clsx from 'clsx'
 import { useCallback, useState } from 'react'
-import { Outlet, useMatches, useNavigate } from 'react-router-dom'
+import { Outlet, ScrollRestoration, useMatches, useNavigate } from 'react-router-dom'
 
 import { SideNav } from '../design-system/components/side-nav'
 import { TopNav } from '../design-system/components/top-nav'
-import { getActiveLayoutConfig } from './layout/route-layout'
+import { getActiveLayoutConfig, navPaths } from './layout/route-layout'
 import './layout/app-shell.css'
 
 const SIDE_NAV_COLLAPSE_STORAGE_KEY = 'app-shell:side-nav-collapsed'
-const NAV_PATH_BY_ITEM_ID: Record<string, string> = {
-  components: '/components',
-  colours: '/colours',
-  typography: '/',
-  tracker: '/table',
-  dashboard: '/layout',
-}
+const MIN_EXPANDED_SHELL_WIDTH = 520
+const NAV_PATH_BY_ITEM_ID: Record<string, string> = navPaths
 
 const getInitialSideNavCollapsed = (): boolean => {
   if (typeof window === 'undefined') {
@@ -22,7 +17,9 @@ const getInitialSideNavCollapsed = (): boolean => {
   }
 
   const persistedValue = window.localStorage.getItem(SIDE_NAV_COLLAPSE_STORAGE_KEY)
-  return persistedValue === 'true'
+  return persistedValue === null
+    ? window.innerWidth < MIN_EXPANDED_SHELL_WIDTH
+    : persistedValue === 'true'
 }
 
 export default function AppShell() {
@@ -40,13 +37,13 @@ export default function AppShell() {
 
   const onNavSelect = useCallback(
     (itemId: string) => {
-      navigate(NAV_PATH_BY_ITEM_ID[itemId] ?? '/')
+      navigate(NAV_PATH_BY_ITEM_ID[itemId] ?? navPaths.home)
     },
     [navigate]
   )
 
   const onBrandClick = useCallback(() => {
-    navigate('/')
+    navigate(navPaths.home)
   }, [navigate])
 
   return (
@@ -70,6 +67,7 @@ export default function AppShell() {
           <Outlet />
         </main>
       </div>
+      <ScrollRestoration />
     </div>
   )
 }
