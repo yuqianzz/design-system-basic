@@ -2,6 +2,8 @@
 
 Basic Design System is a foundational design system providing the core components, design tokens, typography, colours, and layout guidance teams need to start building consistent digital products.
 
+[Explore the live design system on GitHub Pages](https://yuqianzz.github.io/design-system-basic/). GitHub Actions builds and publishes the site on every push to `main`.
+
 ## What's Included
 
 - **Typography** - typeface guidance, text styles, and practical pairing examples.

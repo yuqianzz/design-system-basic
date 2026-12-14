@@ -3,7 +3,8 @@ import type { RouteObject } from 'react-router-dom'
 import { Download } from 'lucide-react'
 
 import AppShell from './App'
-import { navPaths, type AppLayoutConfig } from './layout/route-layout'
+import type { AppLayoutConfig } from './layout/route-layout'
+import { navPaths, previewPaths } from './paths'
 import type { TopNavAction } from '../design-system/components/top-nav'
 import { ColoursPage } from '../pages/ColoursPage'
 import { ComponentPage } from '../pages/ComponentPage'
@@ -114,13 +115,13 @@ export const appRoutes: RouteObject[] = [
     ],
   },
   {
-    path: '/design-system/buttons',
+    path: previewPaths.buttons,
     element: <DesignSystemButtonsPage />,
   },
   {
-    path: '/design-system/table',
+    path: previewPaths.table,
     element: <DesignSystemTablePage />,
   },
 ]
 
-export const router = createBrowserRouter(appRoutes)
+export const router = createBrowserRouter(appRoutes, { basename: import.meta.env.BASE_URL })

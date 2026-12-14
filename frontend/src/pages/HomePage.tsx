@@ -2,7 +2,7 @@ import { ArrowRight, Github } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import { PageScaffold } from '../app/layout/PageScaffold'
-import { navPaths } from '../app/layout/route-layout'
+import { navPaths } from '../app/paths'
 import { Tag } from '../design-system/components/tag'
 
 const sections = [

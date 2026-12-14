@@ -1,15 +1,7 @@
 import type { UIMatch } from 'react-router-dom'
 
 import type { TopNavAction, TopNavBreadcrumbItem } from '../../design-system/components/top-nav'
-
-export const navPaths = {
-  home: '/',
-  typography: '/typography',
-  components: '/components',
-  colours: '/colours',
-  dashboard: '/layout',
-  tracker: '/table',
-} as const
+import type { navPaths } from '../paths'
 
 export type AppNavItemId = keyof typeof navPaths
 

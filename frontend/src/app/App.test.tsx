@@ -58,6 +58,24 @@ describe('App layout shell', () => {
     expect(screen.getByRole('link', { name: 'Tables' })).toHaveAttribute('href', '/table')
   })
 
+  it('keeps direct visits and navigation under the GitHub Pages project path', async () => {
+    const user = userEvent.setup()
+    const router = createMemoryRouter(appRoutes, {
+      basename: '/design-system-basic/',
+      initialEntries: ['/design-system-basic/typography/'],
+    })
+
+    render(<RouterProvider router={router} />)
+    expect(screen.getByRole('heading', { name: 'Design System Typography' })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Home' }))
+    expect(router.state.location.pathname).toBe('/design-system-basic/')
+    expect(screen.getByRole('link', { name: 'Colours' })).toHaveAttribute(
+      'href',
+      '/design-system-basic/colours'
+    )
+  })
+
   it('links to the GitHub repository from the home page', () => {
     render(<RouterProvider router={buildRouter(['/'])} />)
 

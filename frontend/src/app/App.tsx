@@ -4,7 +4,8 @@ import { Outlet, ScrollRestoration, useMatches, useNavigate } from 'react-router
 
 import { SideNav } from '../design-system/components/side-nav'
 import { TopNav } from '../design-system/components/top-nav'
-import { getActiveLayoutConfig, navPaths } from './layout/route-layout'
+import { getActiveLayoutConfig } from './layout/route-layout'
+import { navPaths } from './paths'
 import './layout/app-shell.css'
 
 const SIDE_NAV_COLLAPSE_STORAGE_KEY = 'app-shell:side-nav-collapsed'
