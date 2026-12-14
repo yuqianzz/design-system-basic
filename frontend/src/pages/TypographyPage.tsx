@@ -75,7 +75,7 @@ const typographyExamples = [
 export function TypographyPage() {
   return (
     <PageScaffold
-      title="Design System Typography"
+      title="Typography"
       subtitle="Typography styles used across this design system."
     >
       <div className="grid gap-4">

@@ -66,7 +66,7 @@ describe('App layout shell', () => {
     })
 
     render(<RouterProvider router={router} />)
-    expect(screen.getByRole('heading', { name: 'Design System Typography' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Typography' })).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Home' }))
     expect(router.state.location.pathname).toBe('/design-system-basic/')
@@ -162,7 +162,7 @@ describe('App layout shell', () => {
     await user.click(screen.getByRole('link', { name: 'Typography' }))
 
     expect(router.state.location.pathname).toBe('/typography')
-    expect(screen.getByRole('heading', { name: 'Design System Typography' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Typography' })).toBeInTheDocument()
     vi.mocked(window.scrollTo).mockClear()
     await user.click(screen.getByRole('button', { name: 'Home' }))
 
@@ -218,7 +218,7 @@ describe('App layout shell', () => {
     expect(screen.getByRole('button', { name: 'Typography' })).toHaveClass(
       'ds-sidenav-item--active'
     )
-    expect(screen.getByRole('heading', { name: /design system typography/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Typography' })).toBeInTheDocument()
   })
 
   it('navigates to home when clicking the side nav logo', async () => {

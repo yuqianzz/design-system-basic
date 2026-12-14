@@ -36,7 +36,7 @@ const topNavDemoActions: TopNavAction[] = [
 export function ComponentPage() {
   return (
     <PageScaffold
-      title="Design System Components"
+      title="Components"
       subtitle="Reference examples for button patterns, status tags, and navigation components."
     >
       <div className="space-y-6">
