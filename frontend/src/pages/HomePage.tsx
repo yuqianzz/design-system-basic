@@ -5,6 +5,14 @@ import { PageScaffold } from '../app/layout/PageScaffold'
 import { navPaths } from '../app/paths'
 import { Tag } from '../design-system/components/tag'
 
+const neutralBSwatches = [
+  '--ds-text-primary',
+  '--ds-text-secondary',
+  '--ds-text-tertiary',
+  '--ds-border-strong',
+  '--ds-bg-surface-subtle',
+]
+
 const sections = [
   {
     title: 'Typography',
@@ -26,11 +34,11 @@ const sections = [
     description: 'Explore semantic colour tokens and themes.',
     preview: (
       <div className="flex w-full max-w-48 gap-1">
-        {['extra-dark', 'dark', 'primary', 'light', 'lighter'].map((shade) => (
+        {neutralBSwatches.map((token) => (
           <span
-            key={shade}
+            key={token}
             className="h-12 flex-1 rounded-[var(--ds-radius-sm)]"
-            style={{ backgroundColor: `var(--ds-brand-${shade})` }}
+            style={{ backgroundColor: `var(${token})` }}
           />
         ))}
       </div>
@@ -80,7 +88,7 @@ export function HomePage() {
   return (
     <PageScaffold
       title="Basic Design System"
-      subtitle="Build consistent digital products with shared components, design tokens, typography, colours, and layout guidance."
+      subtitle="A foundational design system providing the core components, design tokens, typography, colours, and layout guidance teams need to start building consistent digital products."
       headerActions={
         <a
           href="https://github.com/yuqianzz/design-system-basic"
