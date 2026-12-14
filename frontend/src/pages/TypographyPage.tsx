@@ -80,6 +80,48 @@ export function TypographyPage() {
     >
       <div className="grid gap-4">
         <section className="rounded-[var(--ds-radius-lg)] border border-[var(--ds-border-default)] bg-[var(--ds-bg-surface)] p-5 shadow-[var(--ds-shadow-sm)]">
+          <h2 className="ds-typography-heading-3">Using Typography</h2>
+          <p className="ds-typography-body mt-2 text-[var(--ds-text-secondary)]">
+            Use Roboto for everyday interface text and body copy. Pair it with Source Serif 4 when
+            you need a more editorial tone.
+          </p>
+
+          <div className="mt-4 border-t border-[var(--ds-border-default)] pt-4">
+            <p className="ds-typography-label">Examples</p>
+            <div className="mt-4 grid gap-3 md:grid-cols-2">
+              <article className="rounded-[var(--ds-radius-md)] border border-[var(--ds-border-default)] bg-[var(--ds-bg-surface-muted)] p-4">
+                <h3 className="ds-typography-heading-1 mt-2">Keep the Hierarchy Clear</h3>
+                <p className="ds-typography-body mt-2 text-[var(--ds-text-secondary)]">
+                  This Roboto title and Roboto body pairing works well for everyday product
+                  interfaces. It keeps navigation, controls, headings, and supporting information
+                  consistent, familiar, and easy to scan. Use this approach for dashboards,
+                  workflows, forms, and data-heavy screens where clarity and quick comprehension
+                  matter more than expressive contrast. It also creates a dependable rhythm across
+                  repeated components and helps users move through tasks without visual distraction.
+                </p>
+              </article>
+
+              <article className="rounded-[var(--ds-radius-md)] border border-[var(--ds-border-default)] bg-[var(--ds-bg-surface-muted)] p-4">
+                <h3
+                  className="ds-typography-heading-1 mt-2"
+                  style={{ fontFamily: 'var(--ds-font-family-secondary)' }}
+                >
+                  Add an Editorial Voice
+                </h3>
+                <p className="ds-typography-body mt-2 text-[var(--ds-text-secondary)]">
+                  This Source Serif 4 title and Roboto body pairing suits introductions, quotes, or
+                  highlighted messages. The serif title adds character, while the Roboto paragraph
+                  keeps the supporting content clear and comfortable to read. Use it when a screen
+                  needs a more considered or editorial tone without compromising usability. Keep the
+                  serif treatment for the main message, then let the body copy carry the detail,
+                  context, or next step in a familiar interface voice.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="rounded-[var(--ds-radius-lg)] border border-[var(--ds-border-default)] bg-[var(--ds-bg-surface)] p-5 shadow-[var(--ds-shadow-sm)]">
           <h2 className="ds-typography-heading-3">Typeface</h2>
           <p className="ds-typography-body mt-2 text-[var(--ds-text-secondary)]">
             The design system uses these font family tokens.
@@ -127,48 +169,6 @@ export function TypographyPage() {
             </p>
           </section>
         ))}
-
-        <section className="rounded-[var(--ds-radius-lg)] border border-[var(--ds-border-default)] bg-[var(--ds-bg-surface)] p-5 shadow-[var(--ds-shadow-sm)]">
-          <h2 className="ds-typography-heading-3">Using Typography</h2>
-          <p className="ds-typography-body mt-2 text-[var(--ds-text-secondary)]">
-            Use Roboto for everyday interface text and body copy. Pair it with Source Serif 4 when
-            you need a more editorial tone.
-          </p>
-
-          <div className="mt-4 border-t border-[var(--ds-border-default)] pt-4">
-            <p className="ds-typography-label">Examples</p>
-            <div className="mt-4 grid gap-3 md:grid-cols-2">
-              <article className="rounded-[var(--ds-radius-md)] border border-[var(--ds-border-default)] bg-[var(--ds-bg-surface-muted)] p-4">
-                <h3 className="ds-typography-heading-1 mt-2">Keep the Hierarchy Clear</h3>
-                <p className="ds-typography-body mt-2 text-[var(--ds-text-secondary)]">
-                  This Roboto title and Roboto body pairing works well for everyday product
-                  interfaces. It keeps navigation, controls, headings, and supporting information
-                  consistent, familiar, and easy to scan. Use this approach for dashboards,
-                  workflows, forms, and data-heavy screens where clarity and quick comprehension
-                  matter more than expressive contrast. It also creates a dependable rhythm across
-                  repeated components and helps users move through tasks without visual distraction.
-                </p>
-              </article>
-
-              <article className="rounded-[var(--ds-radius-md)] border border-[var(--ds-border-default)] bg-[var(--ds-bg-surface-muted)] p-4">
-                <h3
-                  className="ds-typography-heading-1 mt-2"
-                  style={{ fontFamily: 'var(--ds-font-family-secondary)' }}
-                >
-                  Add an Editorial Voice
-                </h3>
-                <p className="ds-typography-body mt-2 text-[var(--ds-text-secondary)]">
-                  This Source Serif 4 title and Roboto body pairing suits introductions, quotes, or
-                  highlighted messages. The serif title adds character, while the Roboto paragraph
-                  keeps the supporting content clear and comfortable to read. Use it when a screen
-                  needs a more considered or editorial tone without compromising usability. Keep the
-                  serif treatment for the main message, then let the body copy carry the detail,
-                  context, or next step in a familiar interface voice.
-                </p>
-              </article>
-            </div>
-          </div>
-        </section>
       </div>
     </PageScaffold>
   )

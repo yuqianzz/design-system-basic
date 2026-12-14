@@ -9,16 +9,16 @@ describe('TypographyPage', () => {
 
     const typefaceHeading = screen.getByRole('heading', { name: 'Typeface' })
     const usingTypographyHeading = screen.getByRole('heading', { name: 'Using Typography' })
-    const lastTypographyExample = screen.getByText('Digit')
+    const firstTypographyExample = screen.getByText('Heading 1')
 
     expect(typefaceHeading).toBeInTheDocument()
     expect(usingTypographyHeading).toBeInTheDocument()
     expect(
-      typefaceHeading.compareDocumentPosition(usingTypographyHeading) &
+      usingTypographyHeading.compareDocumentPosition(typefaceHeading) &
         Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy()
     expect(
-      lastTypographyExample.compareDocumentPosition(usingTypographyHeading) &
+      usingTypographyHeading.compareDocumentPosition(firstTypographyExample) &
         Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy()
     expect(screen.getByText(/Use Roboto for everyday interface text/i)).toBeInTheDocument()
